@@ -1759,10 +1759,10 @@ AddEventHandler("playerConnecting",function(name,setMessage, deferrals)
                                                 VICE.doneCard("[VICE]: You are not part of the Testing Team", deferrals, user_id)
                                                 return
                                             end
-                                        -- elseif not VICE.checkForRole(user_id, '1395509470951510177') then
-                                        --     VICE.doneCard("\n[VICE]: You are required to be verified within https://discord.gg/WMqUTQ5E to join the server.\n If you previously were verified, please contact management.", deferrals, user_id)
-                                        --     return
-                                        -- end
+                                        elseif not VICE.checkForRole(user_id, '1395509470951510177') then
+                                            VICE.doneCard("\n[VICE]: You are required to be verified within https://discord.gg/WMqUTQ5E to join the server.\n If you previously were verified, please contact management.", deferrals, user_id)
+                                            return
+                                        end
                                         VICE.GetDiscordName(user_id)
                                         -- if not idz["steam"] then -- delete
                                         --     VICE.doneCard("[VICE] Steam account not found. Please open Steam and relaunch FiveM.", deferrals, user_id)
@@ -1788,6 +1788,7 @@ AddEventHandler("playerConnecting",function(name,setMessage, deferrals)
             else
                 print("(" .. user_id .. ") rejected ^1 | missing identifiers.^7")
                 VICE.doneCard("[VICE] Identification error.", deferrals, user_id)
+        
             end
         end)
     else
